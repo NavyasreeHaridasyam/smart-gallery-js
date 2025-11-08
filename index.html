@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Gallery - Advanced JS Concepts</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="light-theme">
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>Smart Gallery</h1>
+                
+            </div>
+            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </header>
+
+        <div class="controls">
+            <div class="filter-controls">
+                <button id="filter-all" class="filter-btn active">All</button>
+                <button id="filter-nature" class="filter-btn">Nature</button>
+                <button id="filter-architecture" class="filter-btn">Architecture</button>
+                <button id="filter-people" class="filter-btn">People</button>
+                <button id="filter-food" class="filter-btn">Food</button>
+                <button id="filter-art" class="filter-btn">Art</button>
+                <button id="filter-travel" class="filter-btn">Travel</button>
+                <button id="filter-animals" class="filter-btn">Animals</button>
+                <button id="filter-technology" class="filter-btn">Tech</button>
+                <button id="filter-uploads" class="filter-btn">My Uploads</button>
+            </div>
+            <div class="control-group">
+                <div class="upload-controls">
+                    <label for="file-upload" class="upload-btn">
+                        <span>📤 Upload Images</span>
+                        <input type="file" id="file-upload" accept="image/*" multiple style="display: none;">
+                    </label>
+                </div>
+                <div class="sort-controls">
+                    <select id="sort-select" class="custom-select">
+                        <option value="default">Default</option>
+                        <option value="name">Name A-Z</option>
+                        <option value="date">Newest</option>
+                        <option value="likes">Most Liked</option>
+                    </select>
+                </div>
+                <div class="search-controls">
+                    <div class="search-box">
+                        <input type="text" id="search-input" placeholder="Search images...">
+                        <span class="search-icon">🔍</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery" id="gallery-container">
+            <!-- Images will be dynamically inserted here -->
+        </div>
+
+        <div class="load-more-container" id="load-more-container" style="display: none;">
+            <button id="load-more-btn" class="load-more-btn">
+                <span>Load More Images</span>
+                <span class="load-more-icon">⬇️</span>
+            </button>
+        </div>
+
+        <div class="modal" id="image-modal">
+            <div class="modal-backdrop"></div>
+            <div class="modal-container">
+                <div class="modal-header">
+                    <h2 id="modal-title"></h2>
+                    <button class="close-btn" id="close-modal">&times;</button>
+                </div>
+                <div class="modal-content">
+                    <div class="modal-image-container">
+                        <img id="modal-image" src="" alt="">
+                    </div>
+                    <div class="image-info">
+                        <p id="modal-description"></p>
+                        <div class="image-meta">
+                            <span class="category-tag" id="modal-category"></span>
+                            <span class="date" id="modal-date"></span>
+                        </div>
+                        <div class="action-buttons">
+                            <button id="like-btn" class="like-btn">
+                                <span class="like-icon">🤍</span>
+                                <span class="like-text">Like</span>
+                                <span class="likes-count" id="modal-likes">0</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
